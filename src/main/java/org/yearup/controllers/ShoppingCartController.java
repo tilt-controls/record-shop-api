@@ -46,9 +46,8 @@ public class ShoppingCartController
         User user = userService.getByUserName(userName);
         int userId = user.getId();
 
-        ShoppingCart cart = shoppingCartService.getByUserId(userId);
-        ShoppingCartItem cartItem = shoppingCartService.create(userId, id);
-        cart.add(cartItem);
+        ShoppingCart cart = shoppingCartService.create(userId, id);
+
         return ResponseEntity.status(HttpStatus.CREATED).body(cart);
     }
 
@@ -64,8 +63,7 @@ public class ShoppingCartController
         int productId = id;
         int quantity = cartItem.getQuantity();
 
-        shoppingCartService.update(userId, productId, quantity);
-        ShoppingCart cart = shoppingCartService.getByUserId(userId);
+        ShoppingCart cart = shoppingCartService.update(userId, productId, quantity);
 
         return ResponseEntity.status(HttpStatus.OK).body(cart);
     }

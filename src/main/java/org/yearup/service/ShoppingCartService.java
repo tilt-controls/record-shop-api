@@ -39,7 +39,7 @@ public class ShoppingCartService
 
     // add additional methods here
 
-    public ShoppingCartItem create(int userId, int productId) {
+    public ShoppingCart create(int userId, int productId) {
         CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
         Product product = productService.getById(productId);
 
@@ -51,27 +51,24 @@ public class ShoppingCartService
             cartItem.setUserId(userId);
             cartItem.setProductId(product.getProductId());
             cartItem.setQuantity(1);
-            shoppingCartRepository.save(cartItem);
             shoppingCartItem.setQuantity(1);
+            shoppingCartRepository.save(cartItem);
         } else {
             existing.setQuantity(existing.getQuantity() + 1);
             shoppingCartRepository.save(existing);
-            shoppingCartItem.setQuantity(existing.getQuantity());
         }
-        return shoppingCartItem;
+        return getByUserId(userId);
     }
 
-    public ShoppingCartItem update(int userId, int productId, int quantity) {
+    public ShoppingCart update(int userId, int productId, int quantity) {
         CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
 
-        existing.setQuantity(quantity);
-        shoppingCartRepository.save(existing);
+        if (existing != null) {
+            existing.setQuantity(quantity);
+            shoppingCartRepository.save(existing);
+        }
 
-        ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
-        shoppingCartItem.setQuantity(quantity);
-        shoppingCartItem.setProduct(productService.getById(productId));
-
-        return shoppingCartItem;
+        return getByUserId(userId);
     }
 
     public void delete(int userId) {
