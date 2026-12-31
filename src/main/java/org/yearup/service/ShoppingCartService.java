@@ -12,7 +12,6 @@ import java.util.List;
 @Service
 public class ShoppingCartService
 {
-    // a shopping cart is built from cart rows plus a product lookup for each row
     private final ShoppingCartRepository shoppingCartRepository;
     private final ProductService productService;
 
@@ -24,7 +23,6 @@ public class ShoppingCartService
 
     public ShoppingCart getByUserId(int userId)
     {
-        // load the user's cart rows, look up each product, and build the ShoppingCart
         List<CartItem> items = shoppingCartRepository.findByUserId(userId);
         ShoppingCart shoppingCart = new ShoppingCart();
         for (CartItem item : items) {
@@ -36,8 +34,6 @@ public class ShoppingCartService
         }
         return shoppingCart;
     }
-
-    // add additional methods here
 
     public ShoppingCart create(int userId, int productId) {
         CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);

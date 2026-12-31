@@ -21,7 +21,6 @@ import java.security.Principal;
 @PreAuthorize("isAuthenticated()")
 public class ShoppingCartController
 {
-    // a shopping cart controller depends on the service layer
     private ShoppingCartService shoppingCartService;
     private UserService userService;
 
@@ -30,7 +29,6 @@ public class ShoppingCartController
         this.userService = userService;
     }
 
-    // each method in this controller requires a Principal object as a parameter
     @GetMapping
     public ShoppingCart getCart(Principal principal)
     {
@@ -51,9 +49,6 @@ public class ShoppingCartController
         return ResponseEntity.status(HttpStatus.CREATED).body(cart);
     }
 
-
-    // add a PUT method to update an existing product in the cart - the url should be
-    // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
     @PutMapping("/products/{id}")
     public ResponseEntity<ShoppingCart> updateCart(Principal principal, @PathVariable int id, @RequestBody ShoppingCartItem cartItem) {
 
@@ -67,11 +62,7 @@ public class ShoppingCartController
 
         return ResponseEntity.status(HttpStatus.OK).body(cart);
     }
-    // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
 
-
-    // add a DELETE method to clear all products from the current users cart
-    // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
     @DeleteMapping
     @Transactional
     public ResponseEntity<ShoppingCart> deleteCart(Principal principal) {
